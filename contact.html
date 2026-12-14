@@ -121,54 +121,12 @@
           </div>
         </div>
 
-        <!-- Contact Form -->
+        <!-- Contact / Direct Booking Form -->
         <div class="contact-form-wrap">
-          <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 8px;">Send an Instant Inquiry</h3>
-          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px;">Fill out the details below and our operations manager will respond within 15 minutes.</p>
+          <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 8px;">Reserve or Send an Inquiry</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px;">Choose your safari package, date, guests, and contact details for an instant booking confirmation.</p>
 
-          <form onsubmit="submitBookingToWhatsapp(event)">
-            <div class="form-group">
-              <label class="form-label">Full Name</label>
-              <input type="text" class="form-control" id="bookName" placeholder="e.g. Sarah Connor" required>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-              <div class="form-group">
-                <label class="form-label">Email Address</label>
-                <input type="email" class="form-control" placeholder="name@example.com" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Phone / WhatsApp</label>
-                <input type="tel" class="form-control" placeholder="+1 234 567 890" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Select Interested Safari</label>
-              <select class="form-control" id="bookPackageSelect">
-                <option value="evening-premium">Evening Premium Safari (AED 129)</option>
-                <option value="evening-vip">Evening VIP Luxury Safari (AED 349)</option>
-                <option value="combo-quad-safari">Quad Bike + Evening Safari Combo (AED 299)</option>
-                <option value="birthday-celebration">Birthday Celebration Safari (AED 699)</option>
-                <option value="evening-standard">Evening Standard Safari (AED 89)</option>
-                <option value="private-camp-setup">Private Desert Camp Setup (AED 2,599)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Pick-Up Hotel or Area</label>
-              <input type="text" class="form-control" id="bookHotel" placeholder="e.g. Dubai Marina / Downtown Dubai" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Your Message or Questions</label>
-              <textarea class="form-control" rows="4" placeholder="Mention preferred date, guest count, or any special requirements..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
-              <span>Submit Inquiry via WhatsApp</span>
-            </button>
-          </form>
+          <div id="contactBookingMount" class="js-booking-mount" data-booking-layout="contact" data-default-package="evening-premium"></div>
         </div>
 
       </div>
@@ -264,105 +222,7 @@
         <button class="close-btn" onclick="closeBookingDrawer()" aria-label="Close Drawer">✕</button>
       </div>
 
-      <div class="drawer-body">
-        <form id="bookingForm" onsubmit="submitBookingToWhatsapp(event)">
-          <div class="form-group">
-            <label class="form-label">Select Package</label>
-            <select class="form-control" id="bookPackageSelect">
-              <option value="selfdrive-standard">Self-Drive Standard Pass (AED 45)</option>
-              <option value="selfdrive-premium">Self-Drive Premium Pass (AED 69)</option>
-              <option value="selfdrive-vip">Self-Drive VIP Pass (AED 79)</option>
-              <option value="evening-standard">Evening Standard Safari (AED 89)</option>
-              <option value="evening-premium">Evening Premium Safari (AED 129)</option>
-              <option value="evening-vip">Evening VIP Luxury Safari (AED 349)</option>
-              <option value="combo-quad-safari">Quad Bike + Evening Safari Combo (AED 299)</option>
-              <option value="birthday-celebration">Birthday Celebration Safari (AED 699)</option>
-              <option value="sunrise-safari">Sunrise Private Safari (AED 419)</option>
-              <option value="morning-short-private">Morning Short Safari - Private (AED 549)</option>
-              <option value="evening-short-private">Evening Short Safari - Private (AED 549)</option>
-              <option value="vip-traditional-arabic">VIP Traditional Arabic - Private (AED 999)</option>
-              <option value="private-camp-setup">Private Desert Camp Setup (AED 2,599)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Safari Date</label>
-            <input type="date" class="form-control" id="bookDate" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Number of Guests</label>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-              <div class="counter-wrap">
-                <span>Adults</span>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <button type="button" class="counter-btn" onclick="updateCounter('adult', -1)">-</button>
-                  <span id="adultCountEl" style="font-weight: 800; font-size: 1rem;">2</span>
-                  <button type="button" class="counter-btn" onclick="updateCounter('adult', 1)">+</button>
-                </div>
-              </div>
-              <div class="counter-wrap">
-                <span>Kids (3-11y, 25% Off)</span>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <button type="button" class="counter-btn" onclick="updateCounter('child', -1)">-</button>
-                  <span id="childCountEl" style="font-weight: 800; font-size: 1rem;">0</span>
-                  <button type="button" class="counter-btn" onclick="updateCounter('child', 1)">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Transport Choice</label>
-            <select class="form-control" id="transportSelect">
-              <option value="sharing">Sharing 4x4 SUV (Included Free)</option>
-              <option value="private">Private 4x4 Land Cruiser (+400 AED Flat)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Add-on Quad Bike Ride</label>
-            <select class="form-control" id="quadSelect">
-              <option value="none">No Quad Bike</option>
-              <option value="30m">30 Min Quad Bike (+150 AED / pax)</option>
-              <option value="60m">60 Min Quad Bike (+250 AED / pax)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Lead Guest Name</label>
-            <input type="text" class="form-control" id="bookName" placeholder="e.g. John Smith" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Hotel / Pick-Up Location</label>
-            <input type="text" class="form-control" id="bookHotel" placeholder="e.g. Atlantis The Palm / Address Downtown" required>
-          </div>
-
-          <div class="price-breakdown">
-            <div class="breakdown-row">
-              <span>Adults Subtotal</span>
-              <span id="subtotalAdults">2 × AED 129</span>
-            </div>
-            <div class="breakdown-row">
-              <span>Children Subtotal</span>
-              <span id="subtotalChildren">0 × AED 97</span>
-            </div>
-            <div class="breakdown-row">
-              <span>Transport</span>
-              <span id="subtotalTransport">Free Included</span>
-            </div>
-            <div class="breakdown-total">
-              <span>Payable on Arrival</span>
-              <span id="grandTotalEl" style="color: var(--gold-primary);">AED 258</span>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-whatsapp" style="width: 100%; margin-top: 18px;">
-            <span>💬 Send Reservation via WhatsApp</span>
-          </button>
-        </form>
-      </div>
+      <div class="drawer-body js-booking-mount" data-booking-layout="drawer" data-default-package="evening-premium"></div>
     </div>
   </div>
 
