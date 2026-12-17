@@ -248,7 +248,7 @@ img {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   list-style: none;
 }
 
@@ -258,6 +258,7 @@ img {
   color: var(--text-secondary);
   transition: var(--transition);
   position: relative;
+  white-space: nowrap;
   padding: 4px 0;
 }
 
@@ -1816,6 +1817,135 @@ img {
 
   .form-grid-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   PRIVACY POLICY PAGE STYLES
+   ========================================================================== */
+.policy-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.policy-toc {
+  position: sticky;
+  top: 100px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.policy-toc-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.policy-toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.policy-toc-link {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  display: block;
+}
+
+.policy-toc-link:hover {
+  color: var(--gold-light);
+  padding-left: 4px;
+}
+
+.policy-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.policy-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  transition: var(--transition);
+}
+
+.policy-card:hover {
+  border-color: var(--border-gold);
+}
+
+.policy-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+.policy-card p {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 12px;
+  font-size: 0.96rem;
+}
+
+.policy-card p:last-child {
+  margin-bottom: 0;
+}
+
+.policy-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.policy-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.policy-list li::before {
+  content: '✓';
+  color: var(--gold-primary);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.policy-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  background: rgba(229, 184, 66, 0.06);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 16px 22px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .policy-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-toc {
+    position: static;
   }
 }
 
